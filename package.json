@@ -1,0 +1,30 @@
+{
+  "name": "@drwade/eslint-config",
+  "version": "1.0.0",
+  "description": "My preferred ESLint config for Vue.js projects",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint"
+  },
+  "main": "index.js",
+  "files": [
+    "index.js"
+  ],
+  "keywords": [],
+  "author": "Edward Tombre",
+  "license": "ISC",
+  "peerDependencies": {
+    "@stylistic/eslint-plugin": "^2.6.5",
+    "eslint": "^9.9.1",
+    "eslint-plugin-vue": "^9.27.0",
+    "typescript-eslint": "^8.29.1"
+  },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^4.2.0",
+    "eslint": "^9.24.0",
+    "eslint-plugin-vue": "^10.0.0",
+    "typescript-eslint": "^8.29.1",
+    "vue-eslint-parser": "^10.1.3"
+  },
+  "packageManager": "pnpm@10.11.1"
+}
