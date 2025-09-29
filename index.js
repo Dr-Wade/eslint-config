@@ -28,7 +28,7 @@ export default [
             "@stylistic/array-bracket-spacing": ["error", "never"],
             "@stylistic/arrow-parens": ["error", "as-needed"],
             "@stylistic/brace-style": ["error", "1tbs", { allowSingleLine: true }],
-            "@stylistic/indent": ["error", 4, { SwitchCase: 1 }],
+            "@stylistic/indent": ["error", 2, { SwitchCase: 1 }],
             "@stylistic/member-delimiter-style": [
                 "error",
                 {
