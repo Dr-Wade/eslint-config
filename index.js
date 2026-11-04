@@ -46,7 +46,7 @@ export default [
             "@stylistic/object-curly-spacing": ["error", "always"],
             "@stylistic/padded-blocks": ["error", "never"],
             "@stylistic/quote-props": ["error", "consistent-as-needed"],
-            "@stylistic/quotes": ["error", "double", { avoidEscape: true, allowTemplateLiterals: true }],
+            "@stylistic/quotes": ["error", "double", { avoidEscape: true, allowTemplateLiterals: "always" }],
             "@stylistic/semi": ["error", "always"],
             "@stylistic/space-before-function-paren": ["error", "always"],
             "vue/array-bracket-spacing": "error",
@@ -77,8 +77,7 @@ export default [
                     "CONTENT"
                 ],
                 alphabetical: true
-            }],
-            "@stylistic/jsx-sort-props": [1, { multiline: "last" }]
+            }]
         },
     },
 ];

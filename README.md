@@ -7,8 +7,8 @@ Install peer dependencies with
 ```
 pnpm i -D eslint \
 eslint-plugin-vue \
-@typescript-eslint/eslint-plugin \
-@typescript-eslint/parser \
+vue-eslint-parser \
+typescript-eslint \
 @stylistic/eslint-plugin
 ```
 
