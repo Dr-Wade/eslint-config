@@ -31,15 +31,17 @@ const LITERALS = [
     { selector: "Literal[value=/^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$|\\b(rgba?|hsla?|oklch|oklab)\\(/]", message }
 ];
 
-// Primitives apply the tokens; generated code is skipped, as in the main config. On every
-// entry: a file any entry matches is linted.
+// Primitives apply the tokens; generated code is skipped, as in the main config. Every `.vue`
+// file is parsed (the base config above lints them all); a `.ts` file only when it is ours.
 const ignores = ["**/components/ui/**", "**/src/api/**", "components.d.ts"];
 
 // The parsers are set so the block also works on its own, without this package's main config.
 export default [
+    // The Vue processor and `vue/comment-directive`, so `<!-- eslint-disable-next-line -->` works
+    // in a template.
+    ...vueslint.configs["flat/base"],
     {
         files: ["**/*.vue"],
-        ignores,
         languageOptions: { parser: vueEslintParser, parserOptions: { parser: tseslint.parser, sourceType: "module" } }
     },
     {
