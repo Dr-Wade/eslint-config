@@ -31,19 +31,25 @@ const LITERALS = [
     { selector: "Literal[value=/^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$|\\b(rgba?|hsla?|oklch|oklab)\\(/]", message }
 ];
 
+// Primitives apply the tokens; generated code is skipped, as in the main config. On every
+// entry: a file any entry matches is linted.
+const ignores = ["**/components/ui/**", "**/src/api/**", "components.d.ts"];
+
 // The parsers are set so the block also works on its own, without this package's main config.
 export default [
     {
         files: ["**/*.vue"],
+        ignores,
         languageOptions: { parser: vueEslintParser, parserOptions: { parser: tseslint.parser, sourceType: "module" } }
     },
     {
         files: ["**/*.ts"],
+        ignores,
         languageOptions: { parser: tseslint.parser }
     },
     {
         files: ["**/*.vue", "**/*.ts", "**/*.js"],
-        ignores: ["**/components/ui/**"],
+        ignores,
         plugins: { vue: vueslint },
         rules: {
             "vue/no-restricted-class": ["error", PALETTE_CLASS, ARBITRARY_CLASS],
