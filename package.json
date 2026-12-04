@@ -1,6 +1,6 @@
 {
   "name": "@drwade/eslint-config",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "My preferred ESLint config for Vue.js projects",
   "type": "module",
   "scripts": {
@@ -8,7 +8,8 @@
   },
   "main": "index.js",
   "files": [
-    "index.js"
+    "index.js",
+    "ui.js"
   ],
   "keywords": [],
   "author": "Edward Tombre",
@@ -27,5 +28,9 @@
     "typescript-eslint": "^8.72.1",
     "vue-eslint-parser": "^10.4.1"
   },
-  "packageManager": "pnpm@10.11.1"
+  "packageManager": "pnpm@10.11.1",
+  "exports": {
+    ".": "./index.js",
+    "./ui": "./ui.js"
+  }
 }
