@@ -52,6 +52,41 @@ why on the line above: `<!-- eslint-disable-next-line vue/no-restricted-class --
 
 The block also works on its own, after another ESLint config.
 
+### Primitives guard
+
+A design system that builds on a component library (OpenVue, PrimeVue) and lets apps import the
+library's own parts keeps a list: the parts apps may import, and the parts it replaces with its
+own. The `primitives` block turns that list into lint errors. An import of a replaced part fails
+with what to use instead; an import of a part on neither list fails with `help`; a replaced part
+drawn in a template without an import (registered globally or auto-imported) fails by its tag.
+
+```js
+import eslintConfig from "@drwade/eslint-config";
+import primitives from "@drwade/eslint-config/primitives";
+
+export default [
+    ...eslintConfig,
+    ...primitives({
+        from: "openvue",
+        allowed: ["button", "inputtext", "select", "config"],
+        replaced: { usetoast: "Use notify() from the design system." },
+        components: { Toast: "Mount the design system's NotificationsHost." },
+        help: "Ask the design system first."
+    })
+];
+```
+
+A design system can export these options ready-made: Ådalen's kit has
+`import { OPENVUE_IMPORT_RULE } from "@aadalen/ui/primitives"`, so an app writes
+`...primitives(OPENVUE_IMPORT_RULE)`.
+
+- `level: "warn"` while an app moves off the replaced parts.
+- The block sets `no-restricted-imports` and `vue/no-restricted-html-elements`. A later config
+  that sets either rule replaces these options, so a project that restricts other imports passes
+  its own as `extraPaths` and `extraPatterns` (objects, as in the rule's own options).
+- A part an app auto-imports and that is on neither list has no import to check. Only the
+  replaced parts named in `components` are caught in templates.
+
 ## Recommendation
 
 Setup .vscode folder in root directory and add the following in a settings.json file.
