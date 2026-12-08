@@ -74,7 +74,8 @@ export default function primitives ({
         },
         {
             files,
-            ignores: ["components.d.ts", "**/dist/**"],
+            // As the main config: generated code is not ours, and its disable comments name rules this block does not load.
+            ignores: ["components.d.ts", "**/dist/**", "**/src/api/**"],
             plugins: { vue: vueslint },
             rules: {
                 "no-restricted-imports": [level, { paths: [...paths, ...extraPaths], patterns: [...patterns, ...extraPatterns] }],
